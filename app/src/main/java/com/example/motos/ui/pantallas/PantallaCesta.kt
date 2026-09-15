@@ -14,6 +14,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.motos.data.RepositorioMotos
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
+import com.example.motos.data.Moto
 
 @Composable
 fun PantallaCesta(navController: NavHostController) {
@@ -29,7 +36,10 @@ fun PantallaCesta(navController: NavHostController) {
                 Text("La cesta está vacía")
             }
         } else {
-            LazyColumn(modifier = Modifier.weight(1f)) {
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                 items(RepositorioMotos.cestaDeCompra) { moto ->
                     Card(
                         modifier = Modifier.padding(vertical = 4.dp).fillMaxWidth(),
@@ -40,9 +50,37 @@ fun PantallaCesta(navController: NavHostController) {
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column {
-                                Text(moto.nombre, fontWeight = FontWeight.Bold)
-                                Text("${moto.precio} €")
+                            Image(
+                                painter = painterResource(id = moto.imagen),
+                                contentDescription = moto.nombre,
+                                modifier = Modifier.size(100.dp)
+                            )
+                            Spacer(modifier = Modifier.width(16.dp))
+                            Column (
+                                modifier = Modifier.weight(1f)
+                            ) {
+
+                                Text(
+                                    text = moto.nombre.uppercase(),
+                                    fontSize = 12.sp,
+                                    color = Color.Gray,
+                                    letterSpacing = 1.sp
+                                )
+                                Text(
+                                    text = moto.descripcion,
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+
+                                Text(
+                                    text = String.format("%,.2f €", moto.precio),
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Color(0xFFD32F2F)
+                                )
                             }
                             // Botón para eliminar item
                             IconButton(onClick = { RepositorioMotos.cestaDeCompra.remove(moto) }) {
@@ -54,15 +92,29 @@ fun PantallaCesta(navController: NavHostController) {
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-        Text("Total a Pagar: $total €", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(
+            modifier = Modifier.height(16.dp)
+        )
+
+        Text("Total a Pagar: ${String.format("%,.2f €", total)}",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(
+            modifier = Modifier.height(16.dp)
+        )
 
         Button(
             onClick = { navController.popBackStack() },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Seguir Comprando")
+        }
+        Button(
+            onClick = { RepositorioMotos.cestaDeCompra.clear() },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Vaciar cesta")
         }
     }
 }

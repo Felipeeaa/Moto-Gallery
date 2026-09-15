@@ -128,8 +128,13 @@ fun PantallaDetalle(navController: NavHostController, motoId: Int) {
             }
             Button(
                 onClick = {
-                    RepositorioMotos.cestaDeCompra.add(moto)
-                    Toast.makeText(context, "${moto.nombre} añadida", Toast.LENGTH_SHORT).show()
+                    if (RepositorioMotos.cestaDeCompra.size < 10) {
+                        RepositorioMotos.cestaDeCompra.add(moto)
+                        Toast.makeText(context, "${moto.nombre} añadida", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(context,"No se pueden añadir más productos", Toast.LENGTH_SHORT).show()
+                    }
+
                 }
             ) {
                 Text("Añadir a Cesta")

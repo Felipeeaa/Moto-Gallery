@@ -46,9 +46,9 @@ object RepositorioMotos {
             40000.0
         )
     )
-    fun remember {
+    /*fun remember {
         mutableStateOf()
-    }
+    }*/
     //funcion que devuelva la moto por id, si no encuentra la moto devuelva null
     /*fun getMotoById(id: Int): Moto? {
         for (moto in listaMotos) {
